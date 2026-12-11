@@ -301,7 +301,26 @@ body:not([data-nav="2"]) .nav2{display:none!important}
 .stk{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .stk a{background:var(--sc);font:20px var(--grot);text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;color:#1f1e1d;padding:10px 16px;border-radius:14px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);transform:rotate(var(--sr));transition:transform .2s}
 .stk a:hover{transform:rotate(0) translateY(-3px) scale(1.06)}
-@media(max-width:700px){.stk a:not([data-jump="work"]){display:none}}
+.burger,.nav-blur{display:none}
+@media(max-width:700px){
+.nav-blur{display:block;position:fixed;inset:0;z-index:80;background:rgba(239,236,228,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.nav3.open+.nav-blur{opacity:1;visibility:visible;transition-delay:0s}
+.burger{display:grid;place-items:center;width:54px;height:54px;padding:0;border-radius:16px;background:var(--green);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;transform:rotate(3deg);transition:transform .2s,background .2s}
+.burger span{display:block;grid-area:1/1;width:24px;height:3px;border-radius:3px;background:#1f1e1d;transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){transform:translateY(-8px)}
+.burger span:nth-child(3){transform:translateY(8px)}
+.nav3.open .burger{transform:rotate(0);background:var(--ochre)}
+.nav3.open .burger span:nth-child(1){transform:rotate(45deg)}
+.nav3.open .burger span:nth-child(2){opacity:0}
+.nav3.open .burger span:nth-child(3){transform:rotate(-45deg)}
+.nav3 .stk{position:absolute;top:84px;right:18px;flex-direction:column;align-items:flex-end;flex-wrap:nowrap;gap:12px;visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
+.nav3.open .stk{visibility:visible;pointer-events:auto;transition-delay:0s}
+.nav3 .stk a{display:block;font-size:24px;padding:12px 20px;opacity:0;transform:translateY(-12px) rotate(var(--sr));transition:opacity .2s,transform .28s}
+.nav3.open .stk a{opacity:1;transform:rotate(var(--sr))}
+.nav3.open .stk a:nth-child(2){transition-delay:.04s}
+.nav3.open .stk a:nth-child(3){transition-delay:.08s}
+.nav3.open .stk a:nth-child(4){transition-delay:.12s}
+}
 /* hero spacing for floating navs */
 body[data-v="b"] .hero{padding-top:150px}
 /* count */
@@ -739,6 +758,29 @@ html body .bte .pp.pol .pcap{font-size:16px;padding:4px 0 7px}
 html body .bte .pp:not(.pol):nth-of-type(1){left:4%!important;top:34px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(2){left:70%!important;top:24px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(3){left:8%!important;top:150px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(4){left:74%!important;top:150px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(5){left:2%!important;top:92px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(6){left:78%!important;top:88px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(7){left:16%!important;top:24px!important;right:auto!important;bottom:auto!important}html body .bte .pp:not(.pol):nth-of-type(8){left:62%!important;top:170px!important;right:auto!important;bottom:auto!important}
 html body .bte h2{z-index:6}
 }
+/* Behind the eye on phones: photos and tiles sit BEHIND the text; the text gets an outline in the section colour for contrast */
+@keyframes bteBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:700px){
+html body[data-v="b"] .bte{display:block;height:auto;min-height:0;padding:330px 22px 70px}
+html body[data-v="b"] .bte.bte.bte .pp{position:absolute;opacity:1!important;transform:rotate(var(--r))!important;animation:bteBob 6s ease-in-out var(--d) infinite!important;right:auto!important;bottom:auto!important;margin:0;z-index:2}
+html body[data-v="b"] .bte.bte.bte .bp1{display:none}
+html body[data-v="b"] .bte.bte.bte .bp4{width:152px!important;left:50%!important;margin-left:-76px!important;top:30px!important;--r:-3deg;z-index:4}
+html body[data-v="b"] .bte.bte.bte .bp3{width:108px!important;left:4%!important;top:70px!important;--r:-9deg;z-index:3}
+html body[data-v="b"] .bte.bte.bte .bp6{width:108px!important;left:auto!important;right:4%!important;top:54px!important;--r:8deg;z-index:3}
+html body[data-v="b"] .bte.bte.bte .bp2{width:54px!important;aspect-ratio:1/1;left:auto!important;right:6%!important;top:12px!important;--r:9deg;z-index:3}
+html body[data-v="b"] .bte.bte.bte .bp7{width:104px!important;left:2%!important;top:268px!important;--r:7deg;z-index:2}
+html body[data-v="b"] .bte.bte.bte .bp8{width:104px!important;left:auto!important;right:2%!important;top:300px!important;--r:-7deg;z-index:2}
+html body[data-v="b"] .bte.bte.bte .bp5{width:62px!important;aspect-ratio:1/1;left:7%!important;top:486px!important;--r:-10deg;z-index:2}
+html body[data-v="b"] .bte.bte.bte .bp9{width:58px!important;aspect-ratio:1/1;left:auto!important;right:7%!important;top:448px!important;--r:8deg;z-index:2}
+html body[data-v="b"] .bte h2{font-size:clamp(50px,16.5vw,72px);line-height:.92;margin:0;z-index:6;text-shadow:0 0 8px var(--soft),0 0 8px var(--soft)}
+html body[data-v="b"] .bte>p{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;margin:24px auto 0;padding:0 4px;max-width:330px;font-size:17px;font-weight:500;line-height:1.5;z-index:6!important;text-shadow:0 0 6px var(--soft),0 0 6px var(--soft),0 0 3px var(--soft)}
+html body[data-v="b"] .bte .bte-cv{display:block;width:fit-content;margin:28px auto 0}
+}
+@media(max-width:700px){@supports (paint-order:stroke fill){
+html body[data-v="b"] .bte h2{-webkit-text-stroke:9px var(--soft);paint-order:stroke fill;stroke-linejoin:round}
+html body[data-v="b"] .bte>p{-webkit-text-stroke:5px var(--soft);paint-order:stroke fill;stroke-linejoin:round}
+}}
+@media(prefers-reduced-motion:reduce){html body[data-v="b"] .bte .pp{animation:none!important}}
 .bte .bte-cv{position:relative;z-index:60;margin-top:26px;cursor:pointer}
 body:not([data-v="b"]) .bte .bte-cv{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%) rotate(-3deg)}
 .bte>p{z-index:2!important}
@@ -860,13 +902,15 @@ html body .ay-sec{padding:48px 0 16px}
 <!-- NAV 3: stickers -->
 <nav class="nav3" data-n="3">
   <a href="#home" data-jump="top" class="n3-logo" aria-label="agreyeye home"><svg class="dd" viewBox="0 0 100 100"><use href="#d-bird"/></svg></a>
-  <div class="stk">
+  <div class="stk" id="navmenu">
     <a href="#home" data-jump="services" style="--sc:var(--blue-l);--sr:-4deg">What I do</a>
     <a href="#home" data-jump="work" style="--sc:var(--green);--sr:3deg">Work</a>
     <a href="#home" data-jump="about" style="--sc:#fff;--sr:-2deg">About</a>
     <a href="#home" data-jump="contact" style="--sc:var(--ochre);--sr:5deg;color:#fff">Say hi!</a>
   </div>
+  <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu"><span></span><span></span><span></span></button>
 </nav>
+<div class="nav-blur" aria-hidden="true"></div>
 <div id="top"></div>
 
 <!-- ======================= HOME ======================= -->
@@ -958,15 +1002,15 @@ html body .ay-sec{padding:48px 0 16px}
       <div class="bte">
         <div class="ref" style="left:40px;top:20px">Big static headline, photos popping around ↳ Behind the Pixels</div>
         <h2 class="h">Behind<br>the eye</h2>
-        <div class="pp" style="left:8%;top:12%;--r:-6deg;--d:0s;--fill:var(--green)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--green-l)"><use href="#d-bulb"/></svg></div>
-        <div class="pp" style="left:20%;bottom:16%;--r:4deg;--d:1s;--fill:var(--yellow)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--ochre)"><use href="#d-flower"/></svg></div>
-        <div class="pp" style="right:12%;top:10%;--r:5deg;--d:2s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0213.jpg" alt=""></div>
-        <div class="pp pol" style="left:12%;top:38%;--r:-5deg;--d:1.5s;--fill:#fdfdfb"><span class="pimg"><img src="me/adri.jpg?v=11" alt=""></span><i class="pcap">hi, it’s me!</i></div>
-        <div class="pp" style="right:22%;bottom:14%;--r:-3deg;--d:3s;--fill:var(--ochre)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--yellow)"><use href="#d-bird"/></svg></div>
-        <div class="pp" style="left:42%;top:6%;--r:2deg;--d:4s;--fill:#fff;padding:6px"><img src="ayni/letters.jpg" alt=""></div>
-        <div class="pp" style="left:30%;top:40%;--r:-4deg;--d:2.5s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0316.jpg" alt=""></div>
-        <div class="pp" style="right:32%;top:44%;--r:4deg;--d:4.5s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0076.jpg" alt=""></div>
-        <div class="pp" style="left:44%;bottom:8%;--r:-5deg;--d:5s;--fill:var(--blue)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--blue-l)"><use href="#d-sparkle"/></svg></div>
+        <div class="pp bp1" style="left:8%;top:12%;--r:-6deg;--d:0s;--fill:var(--green)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--green-l)"><use href="#d-bulb"/></svg></div>
+        <div class="pp bp2" style="left:20%;bottom:16%;--r:4deg;--d:1s;--fill:var(--yellow)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--ochre)"><use href="#d-flower"/></svg></div>
+        <div class="pp bp3" style="right:12%;top:10%;--r:5deg;--d:2s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0213.jpg" alt=""></div>
+        <div class="pp pol bp4" style="left:12%;top:38%;--r:-5deg;--d:1.5s;--fill:#fdfdfb"><span class="pimg"><img src="me/adri.jpg?v=11" alt=""></span><i class="pcap">hi, it’s me!</i></div>
+        <div class="pp bp5" style="right:22%;bottom:14%;--r:-3deg;--d:3s;--fill:var(--ochre)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--yellow)"><use href="#d-bird"/></svg></div>
+        <div class="pp bp6" style="left:42%;top:6%;--r:2deg;--d:4s;--fill:#fff;padding:6px"><img src="ayni/letters.jpg" alt=""></div>
+        <div class="pp bp7" style="left:30%;top:40%;--r:-4deg;--d:2.5s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0316.jpg" alt=""></div>
+        <div class="pp bp8" style="right:32%;top:44%;--r:4deg;--d:4.5s;--fill:#fff;padding:6px"><img src="tlr2/DSC_0076.jpg" alt=""></div>
+        <div class="pp bp9" style="left:44%;bottom:8%;--r:-5deg;--d:5s;--fill:var(--blue)"><svg class="dd" viewBox="0 0 100 100" style="color:var(--blue-l)"><use href="#d-sparkle"/></svg></div>
         <p>Designer in Málaga. Web, illustration and motion for Mouseflow by day; identities, doodles and film photos the rest of the time.</p>
         <a class="stk-l bte-cv" href="#cv" style="--sc:var(--yellow);--sr:-3deg">See my CV</a>
       </div>
@@ -1951,6 +1995,16 @@ addEventListener('beforeprint',()=>document.querySelectorAll('.cv-fold,.cv-bf').
 
 /* tap 'Adri' on touch to show the portrait */
 (()=>{const a=document.querySelector('.adri');if(!a)return;a.addEventListener('click',e=>{a.classList.toggle('on')});document.addEventListener('click',e=>{if(!e.target.closest('.adri'))a.classList.remove('on')})})();
+</script>
+<script>
+/* mobile burger menu */
+(()=>{const nav=document.querySelector('.nav3'),btn=nav&&nav.querySelector('.burger');if(!btn)return;
+const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')};
+btn.addEventListener('click',e=>{e.stopPropagation();set(!nav.classList.contains('open'))});
+nav.querySelectorAll('.stk a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
 </script>
 </body>
 </html>
